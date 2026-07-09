@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { AppShell } from '@/components';
 import { DASHBOARD_PATH } from '@/config/routes';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { GettingStartedBuilderActions } from '@/store/builders/gettingStartedBuilder';
@@ -49,22 +48,20 @@ export const GettingStartedPage = () => {
   }
 
   return (
-    <AppShell>
-      <section className={styles.section}>
-        <h1 className={styles.pageTitle}>Get started</h1>
-        <p className={styles.pageSubtitle}>
-          Set up your workspace, then create your first nonprofit formation project.
-        </p>
+    <section className={styles.section}>
+      <h1 className={styles.pageTitle}>Get started</h1>
+      <p className={styles.pageSubtitle}>
+        Set up your workspace, then create your first nonprofit formation project.
+      </p>
 
-        <WizardProgress activeStep={activeStep} />
+      <WizardProgress activeStep={activeStep} />
 
-        <div className={styles.stepBody}>
-          {activeStep === 'welcome' ? <WelcomeStep /> : null}
-          {activeStep === 'connect' ? <ConnectStep /> : null}
-          {activeStep === 'name' ? <NameStep /> : null}
-        </div>
-      </section>
-    </AppShell>
+      <div className={styles.stepBody}>
+        {activeStep === 'welcome' ? <WelcomeStep /> : null}
+        {activeStep === 'connect' ? <ConnectStep /> : null}
+        {activeStep === 'name' ? <NameStep /> : null}
+      </div>
+    </section>
   );
 };
 

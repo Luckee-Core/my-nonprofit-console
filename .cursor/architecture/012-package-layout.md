@@ -18,10 +18,10 @@ My Nonprofit Console follows the nextjs-template `src/packages/` pattern with fo
 | Getting started | `src/packages/getting-started/` (+ `welcome-step/`, `connect-step/`, `name-step/`, `shared/`) |
 | Setup | `src/packages/setup/` |
 | Dashboard | `src/packages/dashboard/` (+ `dashboard-header/`, `nonprofit-list-item/`) |
-| Formation hub | `src/packages/formation-detail-page/index.tsx` (redirect to checklist) |
-| Formation tabs | `formation-detail-page/{checklist,board,documents,filings}/` |
+| Formation workspace | `src/packages/formation-workspace/` (sidebar rail + panes) |
+| Formation shared / legacy panes | `formation-detail-page/shared/` and tab folders reused by workspace |
 | API docs UI | `src/packages/api-docs/` |
-| Shared chrome | `src/components/` (`AppShell`, `StatusBadge`) |
+| Shared chrome | `src/components/` (`AppLayout`, `AppSidebar`, `StatusBadge`) — see [017](./017-app-layout-shell.md) |
 
 ### Formation detail conventions
 

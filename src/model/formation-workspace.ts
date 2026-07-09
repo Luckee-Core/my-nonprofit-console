@@ -53,6 +53,7 @@ export type WorkspaceType =
   | 'data_table'
   | 'filing'
   | 'profile'
+  | 'documents'
   | 'notes'
   | 'hybrid';
 
@@ -64,10 +65,16 @@ export type StepWorkspaceConfig = {
   studioDomain?: FormationStudioDomain;
   studioDomains?: FormationStudioDomain[];
   filingTypes?: import('./formation').FormationFilingType[];
+  documentTypes?: import('./formation').FormationDocumentType[];
   profileFields?: {
-    showEin?: boolean;
-    showAddress?: boolean;
+    showWorkingName?: boolean;
+    showMission?: boolean;
+    showCharitablePurpose?: boolean;
     showLegalName?: boolean;
+    showAddress?: boolean;
+    showEin?: boolean;
+    showFiscalYear?: boolean;
+    showIrsExemption?: boolean;
   };
 };
 
@@ -86,15 +93,15 @@ export const STEP_WORKSPACE_REGISTRY: StepWorkspaceConfig[] = [
     navKey: 'define_mission',
     stepKey: 'define_mission',
     title: 'Mission statement',
-    workspaceType: 'ai_studio',
-    studioDomain: 'mission',
+    workspaceType: 'profile',
+    profileFields: { showWorkingName: true, showMission: true },
   },
   {
     navKey: 'define_charitable_purpose',
     stepKey: 'define_charitable_purpose',
     title: 'Charitable purpose',
-    workspaceType: 'ai_studio',
-    studioDomain: 'charitable_purpose',
+    workspaceType: 'profile',
+    profileFields: { showCharitablePurpose: true },
   },
   {
     navKey: 'define_board',
@@ -106,8 +113,9 @@ export const STEP_WORKSPACE_REGISTRY: StepWorkspaceConfig[] = [
     navKey: 'draft_articles',
     stepKey: 'draft_articles',
     title: 'Articles of incorporation',
-    workspaceType: 'ai_studio',
-    studioDomain: 'articles',
+    workspaceType: 'documents',
+    documentTypes: ['articles'],
+    profileFields: { showLegalName: true, showAddress: true },
   },
   {
     navKey: 'file_pa_articles',
@@ -136,14 +144,21 @@ export const STEP_WORKSPACE_REGISTRY: StepWorkspaceConfig[] = [
     title: 'Obtain EIN',
     workspaceType: 'profile',
     filingTypes: ['irs_ein'],
-    profileFields: { showEin: true, showAddress: true, showLegalName: true },
+    profileFields: {
+      showWorkingName: true,
+      showLegalName: true,
+      showAddress: true,
+      showEin: true,
+      showFiscalYear: true,
+      showIrsExemption: true,
+    },
   },
   {
     navKey: 'adopt_bylaws',
     stepKey: 'adopt_bylaws',
     title: 'Bylaws & policies',
-    workspaceType: 'hybrid',
-    studioDomains: ['bylaws', 'conflict_policy'],
+    workspaceType: 'documents',
+    documentTypes: ['bylaws', 'conflict_of_interest'],
   },
   {
     navKey: 'apply_501c3',

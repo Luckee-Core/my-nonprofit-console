@@ -6,12 +6,16 @@
 
 | Route | Package |
 |-------|---------|
-| `/` | `landing/` |
+| `/` | `landing/` (marketing chrome — no AppLayout) |
 | `/getting-started` | `getting-started/` |
 | `/setup` | `setup/` |
 | `/dashboard` | `dashboard/` |
-| `/formation-detail-page/*` | `formation-detail-page/{checklist,board,documents,filings}/` |
+| `/formation-workspace-page`, `/formation-facts-page` | `formation-workspace/` (nested step rail + panes) |
+| `/formation-board-member-detail-page` | `formation-board-member-detail-page/` |
+| `/ai-prompts`, `/ai-prompt-detail-page` | `ai-prompts/`, `ai-prompt-detail-page/` |
 | `/docs/api` | `api-docs/` |
+
+App routes live under `src/app/(app)/` and share `AppLayout` (left sidebar + breadcrumbs). See [017 – App layout shell](../../.cursor/architecture/017-app-layout-shell.md).
 
 ## Layout (typical)
 
@@ -24,7 +28,7 @@ src/packages/<feature>/
     index.ts
 ```
 
-Formation detail tabs colocate `constants.ts` and helpers (e.g. `download-formation-document-markdown.ts`) under the tab folder — not `src/utils/formation/`.
+Formation workspace panes may reuse helpers from `formation-detail-page/` — not `src/utils/formation/`.
 
 ## Redux and API
 
@@ -41,6 +45,7 @@ Packages dispatch thunks via `useAppDispatch` / `useAppSelector` from `@/store`.
 
 ## Related
 
+- [017 – App layout shell](../../.cursor/architecture/017-app-layout-shell.md)
 - [012 – Package layout (My Nonprofit)](../../.cursor/architecture/012-package-layout.md)
 - [009 – Formation wizard UI](../../.cursor/architecture/009-formation-wizard-ui.md)
 - [011 – Getting started wizard](../../.cursor/architecture/011-getting-started-wizard.md)

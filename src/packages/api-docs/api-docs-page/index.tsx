@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { getApiDocsCatalog } from '@/api/api-docs';
 import type { ApiDocsCatalog } from '@/api/api-docs';
-import { AppShell } from '@/components';
 import { ApiDocsContent } from '../api-docs-content';
 
 /**
@@ -25,17 +24,15 @@ export const ApiDocsPage = () => {
   }, []);
 
   return (
-    <AppShell>
-      <section className={styles.section}>
-        {status === 'loading' ? <p className={styles.muted}>Loading API reference…</p> : null}
-        {status === 'error' ? (
-          <p className={styles.error}>
-            Could not load API catalog. Start Express on port 3080 and ensure rewrites are configured.
-          </p>
-        ) : null}
-        {catalog ? <ApiDocsContent catalog={catalog} /> : null}
-      </section>
-    </AppShell>
+    <section className={styles.section}>
+      {status === 'loading' ? <p className={styles.muted}>Loading API reference…</p> : null}
+      {status === 'error' ? (
+        <p className={styles.error}>
+          Could not load API catalog. Start Express on port 3080 and ensure rewrites are configured.
+        </p>
+      ) : null}
+      {catalog ? <ApiDocsContent catalog={catalog} /> : null}
+    </section>
   );
 };
 

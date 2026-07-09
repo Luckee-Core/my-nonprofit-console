@@ -10,6 +10,7 @@ Accepted
 - One **workspace main pane** driven by `formationWorkspaceBuilder.activeNavKey` and `src/model/formation-workspace.ts` registry.
 - Static routes: `/formation-workspace-page`, `/formation-facts-page`, `/formation-board-member-detail-page`.
 - Retire `/formation-detail-page/*` as primary nav (redirect to workspace).
+- Under [017 – App layout shell](./017-app-layout-shell.md), this sidebar is a **nested secondary rail** inside `AppLayout` (not the global app nav). Do not merge checklist steps into `getNavigationLinks()`.
 
 ## Workspace types
 

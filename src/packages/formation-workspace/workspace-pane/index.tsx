@@ -1,7 +1,8 @@
 'use client';
 
-import { useMemo, useState } from 'react';
-import type { FormationFilingType } from '@/model/formation';
+import { useMemo } from 'react';
+import type { FormationDocumentType, FormationFilingType } from '@/model/formation';
+import { InlineDocumentPanel } from '@/packages/formation-detail-page/shared/inline-document-panel';
 import { InlineFilingPanel } from '@/packages/formation-detail-page/shared/inline-filing-panel';
 import { CaseProfileFields } from '@/packages/formation-detail-page/shared/case-profile-fields';
 import { StepNotesField } from '@/packages/formation-detail-page/shared/step-notes-field';
@@ -122,6 +123,17 @@ export const WorkspacePane = () => {
     );
   }
 
+  if (config.workspaceType === 'documents' && config.documentTypes?.length) {
+    return (
+      <DocumentsPane
+        stepKey={config.stepKey ?? ''}
+        title={config.title}
+        documentTypes={config.documentTypes}
+        profileFields={config.profileFields}
+      />
+    );
+  }
+
   if (config.workspaceType === 'notes' && config.stepKey) {
     return (
       <section>
@@ -179,9 +191,14 @@ type ProfilePaneProps = {
   title: string;
   filingTypes?: FormationFilingType[];
   profileFields?: {
-    showEin?: boolean;
-    showAddress?: boolean;
+    showWorkingName?: boolean;
+    showMission?: boolean;
+    showCharitablePurpose?: boolean;
     showLegalName?: boolean;
+    showAddress?: boolean;
+    showEin?: boolean;
+    showFiscalYear?: boolean;
+    showIrsExemption?: boolean;
   };
 };
 
@@ -205,9 +222,14 @@ const ProfilePane = ({ stepKey, title, filingTypes, profileFields }: ProfilePane
     <section>
       <StepStatusHeader stepKey={stepKey} title={title} />
       <CaseProfileFields
-        showEin={profileFields?.showEin}
-        showAddress={profileFields?.showAddress}
+        showWorkingName={profileFields?.showWorkingName}
+        showMission={profileFields?.showMission}
+        showCharitablePurpose={profileFields?.showCharitablePurpose}
         showLegalName={profileFields?.showLegalName}
+        showAddress={profileFields?.showAddress}
+        showEin={profileFields?.showEin}
+        showFiscalYear={profileFields?.showFiscalYear}
+        showIrsExemption={profileFields?.showIrsExemption}
       />
       {filings.length > 0 ? (
         <div className={styles.stack}>
@@ -219,6 +241,38 @@ const ProfilePane = ({ stepKey, title, filingTypes, profileFields }: ProfilePane
     </section>
   );
 };
+
+type DocumentsPaneProps = {
+  stepKey: string;
+  title: string;
+  documentTypes: FormationDocumentType[];
+  profileFields?: ProfilePaneProps['profileFields'];
+};
+
+const DocumentsPane = ({ stepKey, title, documentTypes, profileFields }: DocumentsPaneProps) => (
+  <section>
+    <StepStatusHeader stepKey={stepKey} title={title} />
+    {profileFields ? (
+      <div className={styles.stack}>
+        <CaseProfileFields
+          showWorkingName={profileFields.showWorkingName}
+          showMission={profileFields.showMission}
+          showCharitablePurpose={profileFields.showCharitablePurpose}
+          showLegalName={profileFields.showLegalName}
+          showAddress={profileFields.showAddress}
+          showEin={profileFields.showEin}
+          showFiscalYear={profileFields.showFiscalYear}
+          showIrsExemption={profileFields.showIrsExemption}
+        />
+      </div>
+    ) : null}
+    <div className={styles.stack}>
+      {documentTypes.map((type) => (
+        <InlineDocumentPanel key={type} documentType={type} />
+      ))}
+    </div>
+  </section>
+);
 
 const styles = {
   tabs: `mb-4 flex gap-2`,

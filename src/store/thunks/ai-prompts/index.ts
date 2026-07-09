@@ -1,8 +1,4 @@
-import {
-  createFormationAiPromptVersion,
-  getFormationAiPromptById,
-  listFormationAiPrompts,
-} from '@/api/formation-ai-prompts';
+import { listAiPrompts, getAiPromptById, createAiPromptVersion } from '@/api/ai-prompts';
 import { AiPromptsBuilderActions } from '@/store/builders/aiPromptsBuilder';
 import { CurrentAiPromptActions } from '@/store/current/currentAiPrompt';
 import { AiPromptsActions } from '@/store/dumps/aiPrompts';
@@ -10,11 +6,11 @@ import type { FormationAiPrompt } from '@/model/formation-workspace';
 import type { AppThunk } from '@/store';
 
 /**
- * Load all formation AI prompts.
+ * Load all ai_prompts (field Generate prompts).
  */
 export const loadAiPromptsThunk = (): AppThunk<Promise<200 | 400 | 500>> => async (dispatch) => {
   dispatch(AiPromptsBuilderActions.setAiPromptsLoading(true));
-  const result = await listFormationAiPrompts();
+  const result = await listAiPrompts();
   dispatch(AiPromptsBuilderActions.setAiPromptsLoading(false));
 
   if (!result.success || !result.data) {
@@ -34,7 +30,7 @@ export const setCurrentAiPromptThunk =
   (prompt: FormationAiPrompt): AppThunk<Promise<200 | 400 | 500>> =>
   async (dispatch) => {
     dispatch(CurrentAiPromptActions.setCurrentAiPrompt(prompt));
-    const result = await getFormationAiPromptById(prompt.id);
+    const result = await getAiPromptById(prompt.id);
     if (result.success && result.data) {
       dispatch(CurrentAiPromptActions.setCurrentAiPrompt(result.data));
       dispatch(AiPromptsActions.upsertAiPrompt(result.data));
@@ -54,10 +50,10 @@ export const saveAiPromptVersionThunk =
     }
 
     dispatch(AiPromptsBuilderActions.setAiPromptsSaving(true));
-    const result = await createFormationAiPromptVersion({
-      flow: current.flow,
+    const result = await createAiPromptVersion({
+      type: current.flow,
       name: current.name || `${current.flow}-v${current.version + 1}`,
-      system_prompt: current.system_prompt,
+      systemPrompt: current.system_prompt,
     });
     dispatch(AiPromptsBuilderActions.setAiPromptsSaving(false));
 

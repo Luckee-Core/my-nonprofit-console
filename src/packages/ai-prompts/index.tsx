@@ -43,7 +43,10 @@ export const AiPromptsPage = () => {
   return (
     <section className={styles.section}>
       <h1 className={styles.title}>AI Prompts</h1>
-      <p className={styles.lead}>Versioned coach prompts for formation AI studios.</p>
+      <p className={styles.lead}>
+        Versioned system prompts for per-field Generate (`ai_prompts`). Each profile input has its
+        own type.
+      </p>
 
       {aiPromptsBuilder.isLoading ? <p className={styles.muted}>Loading…</p> : null}
       {aiPromptsBuilder.lastError ? <p className={styles.error}>{aiPromptsBuilder.lastError}</p> : null}
@@ -51,7 +54,7 @@ export const AiPromptsPage = () => {
       <table className={styles.table}>
         <thead>
           <tr>
-            <th className={styles.th}>Flow</th>
+            <th className={styles.th}>Type</th>
             <th className={styles.th}>Name</th>
             <th className={styles.th}>Version</th>
             <th className={styles.th}>Active</th>

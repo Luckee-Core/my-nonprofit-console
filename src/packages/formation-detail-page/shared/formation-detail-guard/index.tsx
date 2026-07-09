@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { AppShell } from '@/components';
 import { DASHBOARD_PATH } from '@/config/routes';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { restoreCurrentFormationCaseThunk } from '@/store/thunks';
@@ -37,18 +36,14 @@ export const FormationDetailGuard = ({ children }: FormationDetailGuardProps) =>
 
   if (!currentFormationCase.id) {
     if (isRestoring) {
-      return (
-        <AppShell>
-          <p className={styles.muted}>Loading your nonprofit…</p>
-        </AppShell>
-      );
+      return <p className={styles.muted}>Loading your nonprofit…</p>;
     }
     return null;
   }
 
-  return <AppShell>{children}</AppShell>;
+  return <>{children}</>;
 };
 
 const styles = {
-  muted: `text-sm text-slate-500`,
+  muted: `p-6 text-sm text-slate-500`,
 };

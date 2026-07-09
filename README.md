@@ -51,6 +51,7 @@ Wire contract: [docs/wire-contract.md](./docs/wire-contract.md).
 
 ## Architecture
 
+- App chrome: `AppLayout` left sidebar + breadcrumbs (`src/app/(app)/`)
 - Feature UI: `src/packages/`
 - Redux / thunks: `src/store/`
 - API clients: `src/api/`

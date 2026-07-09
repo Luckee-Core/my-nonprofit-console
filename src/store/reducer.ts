@@ -9,6 +9,10 @@ import formationContextBuilderReducer from './builders/formationContextBuilder';
 import formationStudioBuilderReducer from './builders/formationStudioBuilder';
 import aiPromptsBuilderReducer from './builders/aiPromptsBuilder';
 import setupBuilderReducer from './builders/setupBuilder';
+import breadcrumbBuilderReducer from './builders/breadcrumbBuilder';
+import caseProfileBuilderReducer from './builders/caseProfileBuilder';
+import aiExchangeCostsBuilderReducer from './builders/aiExchangeCostsBuilder';
+import aiExchangeCostsReducer from './dumps/aiExchangeCosts';
 import currentFormationCaseReducer from './current/currentFormationCase';
 import currentFormationBoardMemberReducer from './current/currentFormationBoardMember';
 import currentAiPromptReducer from './current/currentAiPrompt';
@@ -37,6 +41,7 @@ export const rootReducer = combineReducers({
   formationContextFacts: formationContextFactsReducer,
   formationStudios: formationStudiosReducer,
   aiPrompts: aiPromptsReducer,
+  aiExchangeCosts: aiExchangeCostsReducer,
   currentFormationCase: currentFormationCaseReducer,
   currentFormationBoardMember: currentFormationBoardMemberReducer,
   currentAiPrompt: currentAiPromptReducer,
@@ -49,4 +54,7 @@ export const rootReducer = combineReducers({
   formationStudioBuilder: formationStudioBuilderReducer,
   aiPromptsBuilder: aiPromptsBuilderReducer,
   setupBuilder: setupBuilderReducer,
+  breadcrumbBuilder: breadcrumbBuilderReducer,
+  caseProfileBuilder: caseProfileBuilderReducer,
+  aiExchangeCostsBuilder: aiExchangeCostsBuilderReducer,
 });

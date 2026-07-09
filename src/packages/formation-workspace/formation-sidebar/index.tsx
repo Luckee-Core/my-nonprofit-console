@@ -3,8 +3,6 @@
 import { useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  AI_PROMPTS_PATH,
-  FORMATION_BOARD_MEMBER_DETAIL_PATH,
   FORMATION_FACTS_PATH,
   FORMATION_WORKSPACE_PATH,
 } from '@/config/routes';
@@ -23,7 +21,7 @@ const statusDotClass: Record<string, string> = {
 };
 
 /**
- * Left sidebar — case switcher, facts, all formation steps with status badges.
+ * Nested formation rail — case switcher + Facts + checklist steps with status dots.
  */
 export const FormationSidebar = () => {
   const dispatch = useAppDispatch();
@@ -106,32 +104,26 @@ export const FormationSidebar = () => {
             >
               <span className={styles.navTitle}>{item.title}</span>
               {status ? (
-                <span className={`${styles.statusDot} ${statusDotClass[status] ?? statusDotClass.not_started}`} />
+                <span
+                  className={`${styles.statusDot} ${statusDotClass[status] ?? statusDotClass.not_started}`}
+                />
               ) : null}
             </button>
           );
         })}
       </nav>
-
-      <div className={styles.footer}>
-        <button type="button" className={styles.adminLink} onClick={() => router.push(AI_PROMPTS_PATH)}>
-          AI Prompts
-        </button>
-      </div>
     </aside>
   );
 };
 
 const styles = {
-  aside: `flex w-64 shrink-0 flex-col border-r border-slate-200 bg-white`,
-  section: `border-b border-slate-200 p-4`,
-  sectionLabel: `text-xs font-medium uppercase tracking-wide text-slate-500`,
-  select: `mt-2 w-full rounded-lg border border-slate-300 px-2 py-1.5 text-sm`,
+  aside: `flex h-full w-[220px] shrink-0 flex-col border-r border-gray-200 bg-white`,
+  section: `border-b border-gray-200 p-3`,
+  sectionLabel: `text-[10px] font-medium uppercase tracking-wide text-gray-500`,
+  select: `mt-1.5 w-full rounded-md border border-gray-300 px-2 py-1.5 text-xs text-gray-800`,
   nav: `flex flex-1 flex-col gap-0.5 overflow-y-auto p-2`,
-  navItem: `flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100`,
-  navItemActive: `flex w-full items-center justify-between rounded-lg bg-slate-900 px-3 py-2 text-left text-sm font-medium text-white`,
+  navItem: `flex w-full items-center justify-between rounded-md px-2 py-1.5 text-left text-xs font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900`,
+  navItemActive: `flex w-full items-center justify-between rounded-md bg-blue-50 px-2 py-1.5 text-left text-xs font-medium text-blue-700`,
   navTitle: `truncate pr-2`,
-  statusDot: `h-2 w-2 shrink-0 rounded-full`,
-  footer: `border-t border-slate-200 p-3`,
-  adminLink: `text-sm text-slate-600 hover:text-slate-900`,
+  statusDot: `h-1.5 w-1.5 shrink-0 rounded-full`,
 };

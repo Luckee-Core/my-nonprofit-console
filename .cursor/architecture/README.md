@@ -31,6 +31,8 @@ ADRs keep implementation consistent by documenting:
 14. [014 – Formation context facts](./014-formation-context-facts.md) — Per-case facts feeding AI studios.
 15. [015 – Formation AI studios](./015-formation-ai-studios.md) — Three-table pattern, six text domains.
 16. [016 – AI prompts admin](./016-ai-prompts-admin.md) — Prompt versioning UI.
+17. [017 – App layout shell](./017-app-layout-shell.md) — Persistent left `AppLayout`, nested formation rail, retire `AppShell`.
+18. [018 – Formation case field AI + costs](./018-formation-case-field-ai.md) — Per-field Generate, `ai_prompts`, three-table ledgers, AI Costs.
 
 **Note:** [010 – Public blog express fetch](./010-public-blog-express-fetch.md) is template carryover — N/A for this product. See [010 – Tenant Supabase via Express](./010-tenant-supabase-via-express.md).
 

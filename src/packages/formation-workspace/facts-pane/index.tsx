@@ -47,7 +47,8 @@ export const FactsPane = () => {
     <section className={styles.section}>
       <h1 className={styles.title}>Facts</h1>
       <p className={styles.lead}>
-        Atomic facts about your nonprofit. These feed every AI studio chat for this case.
+        Source of truth for AI — identity, programs, community, governance, constraints, goals, and
+        future. These facts feed every Generate button and studio chat for this nonprofit.
       </p>
 
       {formationContextBuilder.isLoading ? <p className={styles.muted}>Loading…</p> : null}

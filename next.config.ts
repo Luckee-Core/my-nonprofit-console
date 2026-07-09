@@ -37,6 +37,15 @@ const nextConfig: NextConfig = {
       { source: '/api/formation-context/:path*', destination: `${base}/api/formation-context/:path*` },
       { source: '/api/formation-studio/:path*', destination: `${base}/api/formation-studio/:path*` },
       { source: '/api/formation-ai-prompts/:path*', destination: `${base}/api/formation-ai-prompts/:path*` },
+      {
+        source: '/api/formation-case-fields/:path*',
+        destination: `${base}/api/formation-case-fields/:path*`,
+      },
+      { source: '/api/ai-prompts/:path*', destination: `${base}/api/ai-prompts/:path*` },
+      {
+        source: '/api/data/exchange-registry/:path*',
+        destination: `${base}/api/data/exchange-registry/:path*`,
+      },
       { source: '/api/health', destination: `${base}/api/health` },
       { source: '/api-docs.json', destination: `${base}/api-docs.json` },
     ];
